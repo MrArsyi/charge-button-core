@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Motivation System</title>
+  </head>
+  <body>
+    <canvas id="cv"></canvas>
+    <div class="ambient amb1"></div>
+    <div class="ambient amb2"></div>
+    <div class="ambient amb3"></div>
+    <div id="flash"></div>
+
+    <div id="root">
+      <div class="idle-hint" id="idleHint">// CORE REACTOR SYSTEM — UNIT READY</div>
+
+      <div id="btn-wrap">
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div class="orb-ring"></div>
+        <div
+          id="core-btn"
+          onmousedown="startCharge()"
+          onmouseup="stopCharge()"
+          onmouseleave="stopCharge()"
+          ontouchstart="startCharge(event)"
+          ontouchend="stopCharge()"
+          ontouchcancel="stopCharge()"
+        >
+          <span class="core-icon" id="coreIcon">⚛</span>
+          <span class="core-label" id="coreLabel">HOLD</span>
+        </div>
+      </div>
+
+      <div id="charge-wrap">
+        <div class="charge-track">
+          <div class="charge-bar" id="chargeBar"></div>
+        </div>
+        <div class="charge-txt">
+          ENERGY LEVEL: <span id="charge-pct">0</span>%
+        </div>
+      </div>
+
+      <div class="hold-hint" id="holdHint">
+        TAHAN TOMBOL UNTUK MENGISI ENERGI
+      </div>
+    </div>
+
+    <!-- MESSAGE SCREEN -->
+    <div id="msg">
+      <div class="msg-bar-base"></div>
+      <div class="msg-bar"></div>
+      <div class="msg-hud tl" id="msgHudTl">ENERGY: RELEASED</div>
+      <div class="msg-hud tr" id="msgHudTr">OUTPUT: MAX</div>
+      <div class="msg-hud bl">CORE REACTOR · v1.0</div>
+
+      <div id="msg-word"></div>
+      <div id="msg-sub"></div>
+      <div id="msg-quote"></div>
+      <div class="e-meter" id="eMeter"></div>
+      <button id="replay" onclick="resetAll()">↺ CHARGE AGAIN</button>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
